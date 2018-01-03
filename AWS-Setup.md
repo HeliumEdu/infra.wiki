@@ -1,4 +1,6 @@
-### Serving Static and Media Securely from S3
+## 
+
+## Serving Static and Media from S3
 
 In any non-dev environment, the `project_serve_local` and `PROJECT_SERVE_LOCAL` variables should be _removed_, and
 `PLATFORM_AWS_S3_ACCESS_KEY_ID` and `PLATFORM_AWS_S3_SECRET_ACCESS_KEY` must be _set_. Doing this will cause the
