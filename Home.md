@@ -1,3 +1,3 @@
-## Helium Infrastructure Documentation
+## Deployment Environment Documentation
 
-Welcome to the Deploy wiki!
+Peruse the pages in this documentation to gain more understanding of the deployment infrastructure that is available in this repository.
