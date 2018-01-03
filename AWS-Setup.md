@@ -1,16 +1,26 @@
-## 
+## Getting Started with `devbox`
 
-## Serving Static and Media from S3
+To get the started with the simplest AWS setup using the `devbox` locally, you'll need credentials for SES (Simple Email Service) and two provision S3 buckets.
 
-In any non-dev environment, the `project_serve_local` and `PROJECT_SERVE_LOCAL` variables should be _removed_, and
-`PLATFORM_AWS_S3_ACCESS_KEY_ID` and `PLATFORM_AWS_S3_SECRET_ACCESS_KEY` must be _set_. Doing this will cause the
-platform to rely on S3 to serving up static and media files reliably and securely.
+## Using SES
 
-Before this will work fully, a few things need to be setup. First, the buckets
-`heliumedu.{{ domain_environment }}.static` and `heliumedu.{{ domain_environment }}.media` must exist (change the
-environment variables to use different names).
+Generate security credentials for use with SES. To do this, follow the instructions as documented be AWS [here](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html).
 
-Lastly, the `static` bucket must be setup to allow public reads. To do this, set the following Bucket Policy:
+These credentials are then used as your SMTP username and password, so set the environment variables `PLATFORM_EMAIL_HOST_USER ` and `PLATFORM_EMAIL_HOST_PASSWORD ` and you're good to go.
+
+## Using S3
+
+### Security Credentials
+
+Generate security credentials for use with S3. To do this, follow the instructions as documented be AWS [here](https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys).
+
+Once you have access keys provisioned for use with AWS S3, set the environment variables `PLATFORM_AWS_S3_ACCESS_KEY_ID ` and `PLATFORM_AWS_S3_SECRET_ACCESS_KEY ` with these credentials.
+
+### Provisioning S3 Buckets
+
+Two buckets need to be setup for the app to function properly using S3: `heliumedu.{{ domain_environment }}.static` and `heliumedu.{{ domain_environment }}.media` (names can be changed using environment variables).
+
+Once the `static` bucket is created, set it up to allow public reads. To do this, set the following Bucket Policy:
 
 ```
 {
@@ -27,7 +37,7 @@ Lastly, the `static` bucket must be setup to allow public reads. To do this, set
 }
 ```
 
-And the follow CORS Configuration:
+To avoid errors when rendering pages, you'll also want to set the CORS Configuration to this:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -41,5 +51,4 @@ And the follow CORS Configuration:
 </CORSConfiguration>
 ```
 
-Now you're all setup. Rerun the `bin/helium-cli` deployment command and the environment will be reprovisioned to rely on
-this new configuration.
+Now you're all setup. Rerun the `bin/helium-cli` deployment command and the environment will be reprovisioned to rely on this new configuration.
