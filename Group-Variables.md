@@ -9,7 +9,7 @@ Note that credentials to third-party services (for example, AWS services like SE
 `devbox.yml` file before those services will work properly ([see here for an AWS setup guide](AWS-Setup)). Do NOT
 commit real credentials to third-party services, even in example files.
 
-### Making a New Inventory Configuration
+## Making a New Inventory Configuration
 
 Aside from the obvious updates that need to be made to any host or credentials variable (note that most hosts in
 `devbox.yml.example` end in `.dev`), these are variables should be updated when configuring a new group.
