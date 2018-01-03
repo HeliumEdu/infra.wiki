@@ -8,15 +8,15 @@ Remote deployments will not work without a permissioned SSH key at `~/.ssh/id_rs
 environment in `ansible/group_vars`, and the necessary private configuration files (for instance, SSL certificates) in
 `ansible/private`.
 
-### Environments
+## Environments
 
-#### Making a New Environment Configuration
+### Making a New Environment Configuration
 
 Environment's are groups of hosts (or just one, if the environment is a small, all-in-one host) and their associated
 inventory files. For example, the deploy command in the section above `bin/helium-cli deploy v0.1.0 qa` will only work
 if a `qa` group has been defined under the `ansible` folder with the necessary hosts and inventory files.
 
-#### Making a New Group Configuration
+### Making a New Group Configuration
 
 To create a new group, create a new `.yml` file in this folder and define what it deploys to what hosts. Each host
 referenced in the new group `.yml` should also be defined in the `hosts` file. Each group/host combination should have
@@ -27,14 +27,14 @@ using shared folders. In all other environments, this flag should be omitted (wh
 
 Creating a new inventory file in is documented [here](Group-Variables).
 
-### Current Risks
+## Current Risks
 
 These deployment configurations currently have two accepted risks:
 
 * Reliance on Git for deployment (lack of a guarantee that is being deployed is what was tested)
 * Deployments are done onto live nodes (chance of downtime)
 
-#### Reliance on Git
+### Reliance on Git
 
 The current deployment process has live nodes that request the tag from Git and clone it onto their box. Not only does this
 introduce a dependency on Git and access from an external server to the project, it also introduces risk. While the new
@@ -48,7 +48,7 @@ tag changed, the clone failed or was corrupted, etc.).
 The current blocker is cost constraints for infrastructure and the financial cost that is incurred by this
 process. It is not prioritized at this stage of the project.
 
-#### Zero Downtime Releases
+### Zero Downtime Releases
 
 Even if artifacts are used (as described in the above section), without rolling deployments, there is still the chance
 of downtime during the deployment window.
