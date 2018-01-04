@@ -12,7 +12,7 @@ These credentials are then used as your SMTP username and password, so set the e
 
 ### Security Credentials
 
-Generate security credentials for use with S3. To do this, follow the instructions as documented be AWS [here](https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys).
+Generate security credentials for use with S3 (they need to be able to read, list, and write objects). To do this, follow the instructions as documented be AWS [here](https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys).
 
 Once you have access keys provisioned for use with AWS S3, set the environment variables `PLATFORM_AWS_S3_ACCESS_KEY_ID ` and `PLATFORM_AWS_S3_SECRET_ACCESS_KEY ` with these credentials.
 
