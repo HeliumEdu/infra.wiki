@@ -23,6 +23,6 @@ Aside from the obvious updates that need to be made to any host or credentials v
 Note that if the new inventory calls for SSL but does not use [Let's Encrypt](https://letsencrypt.org/) as described above, the following
 corresponding SSL files will need to be in `ansible/private/ssl`:
 
-* `apache.{{ domain_environment }}.crt`
-* `apache.{{ domain_environment }}.key`
-* `apache.{{ domain_environment }}.ca-bundle`
+* `apache.{{ domain_environment }}.{{ host }}.crt`
+* `apache.{{ domain_environment }}.{{ host }}.key`
+* `apache.{{ domain_environment }}.{{ host }}.ca-bundle`
