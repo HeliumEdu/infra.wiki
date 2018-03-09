@@ -13,7 +13,7 @@ environment in `ansible/group_vars`, and the necessary private configuration fil
 ### Making a New Environment Configuration
 
 Environment's are groups of hosts (or just one, if the environment is a small, all-in-one host) and their associated
-inventory files. For example, the deploy command in the section above `bin/helium-cli deploy v0.1.0 qa` will only work
+inventory files. For example, the deploy command in the section above `bin/helium-cli deploy 0.1.0 qa` will only work
 if a `qa` group has been defined under the `ansible` folder with the necessary hosts and inventory files.
 
 ### Making a New Group Configuration
