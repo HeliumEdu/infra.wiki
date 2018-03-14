@@ -12,7 +12,7 @@ commit real credentials to third-party services, even in example files.
 ## Making a New Inventory Configuration
 
 Aside from the obvious updates that need to be made to any host or credentials variable (note that most hosts in
-`devbox.yml.example` end in `.dev`), these are variables should be updated when configuring a new group.
+`devbox.yml.example` end in `.test`), these are variables should be updated when configuring a new group.
 
 * `environment` should match the name of the group; it is used as a prefix or suffix for server variables (for instance, the name of a datastore) to distinguish between environments
 * Any `secret` or `key` should be regenerated; do NOT reuse these between environments
