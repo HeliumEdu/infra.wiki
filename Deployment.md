@@ -1,5 +1,6 @@
 The Ansible scripts in this repository can be used to deploy to any environment, from production to a local Vagrant.
-The CLI tool in the `bin` folder is useful for this and many other things. So, for instance, executing
+For convenience, [helium-cli](https://github.com/HeliumEdu/heliumcli#readme), which is compatible with this
+project and provides a useful set of tools for maintaining, building, and deploying the code, is also installed when `make install` is run. Using this tool, executing
 `bin/helium-cli deploy 0.1.0 qa` will deploy the tag `0.1.0` of all projects to the QA environment, provisioning the
 nodes as necessary along the way. Alternatively, a branch can also be specified, for example
 `bin/helium-cli deploy feature-27-branch devbox`.
