@@ -1,7 +1,7 @@
-The `ansible/group_vars` folder contains definitions for [Ansible's inventory](http://docs.ansible.com/ansible/latest/intro_inventory.html).
+The `ansible/group_vars` and `ansible/host_vars` folders can contains definitions for [Ansible's inventory](http://docs.ansible.com/ansible/latest/intro_inventory.html).
 Configurations for non-dev environments are ignored in Git so they do not get committed by accident.
 
-This folder should contain a committed copy of `all.yml`, inventory items that are applicable to all environments, and
+The `group_vars` folder should contain a committed copy of `all.yml`, inventory items that are applicable to all environments, and
 `devbox.yml.example`, an example inventory file that also works with the supplied Vagrant configuration. To get started,
 rename `devbox.yml.example` to `devbox.yml`.
 
@@ -16,7 +16,7 @@ Aside from the obvious updates that need to be made to any host or credentials v
 
 * `environment` should match the name of the group; it is used as a prefix or suffix for server variables (for instance, the name of a datastore) to distinguish between environments
 * Any `secret` or `key` should be regenerated; do NOT reuse these between environments
-* `platform_host` and `frontend_host` (and `_alias` variables) should be updated to the new environment
+* `helium_host` should be updated to the new environment
 * `platform_host_protocol` and `platform_ssl` along with `frontend_host_protocol` and `frontend_ssl` should be updated if the new group supports SSL
 * `letsencrypt_ssl` can be added and set to `True` if you want to auto-generate and renew SSL certificates and your hosts are resolvable externally
 * `project_serve_local`, `PROJECT_SERVE_LOCAL`, and `PROJECT_DISABLE_EMAILS` should be removed from non-dev environments, as they fallback on safe defaults
