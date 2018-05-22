@@ -1,22 +1,22 @@
 ## Getting Started with `devbox`
 
-To get the started with the simplest AWS setup using the `devbox` locally, you'll need credentials for SES (Simple Email Service) and two provision S3 buckets.
+To get the started with the simplest prod-like setup using the `devbox` locally, you'll need credentials for AWS SES (Simple Email Service), two provisioned AWS S3 buckets and a Twilio account with an SMS-compatible number.
 
-## Using SES
+### Using SES
 
 Generate security credentials for use with SES. To do this, follow the instructions as documented be AWS [here](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/smtp-credentials.html).
 
 These credentials are then used as your SMTP username and password, so set the environment variables `PLATFORM_EMAIL_HOST_USER ` and `PLATFORM_EMAIL_HOST_PASSWORD ` and you're good to go.
 
-## Using S3
+### Using S3
 
-### Security Credentials
+#### Security Credentials
 
 Generate security credentials for use with S3 (needs to be able to get, list, and put objects). To do this, follow the instructions as documented be AWS [here](https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys).
 
 Once you have access keys provisioned for use with AWS S3, set the environment variables `PLATFORM_AWS_S3_ACCESS_KEY_ID ` and `PLATFORM_AWS_S3_SECRET_ACCESS_KEY ` with these credentials.
 
-### Provisioning S3 Buckets
+#### Provisioning S3 Buckets
 
 Two buckets need to be setup for the app to function properly using S3: `heliumedu.{{ domain_environment }}.static` and `heliumedu.{{ domain_environment }}.media` (names can be changed using environment variables).
 
@@ -52,3 +52,7 @@ To avoid errors when rendering pages, you'll also want to set the CORS Configura
 ```
 
 Now you're all setup. Rerun the `bin/helium-cli` deployment command and the environment will be reprovisioned to rely on this new configuration.
+
+### Using Twilio SMS
+
+TBD
