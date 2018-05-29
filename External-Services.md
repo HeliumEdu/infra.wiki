@@ -51,7 +51,7 @@ To avoid errors when rendering pages, you'll also want to set the CORS Configura
 </CORSConfiguration>
 ```
 
-Now you're all setup. Rerun the `bin/helium-cli` deployment command and the environment will be reprovisioned to rely on this new configuration.
+Now you're all setup. Rerun the `helium-cli` deployment command and the environment will be reprovisioned to rely on this new configuration.
 
 ### Using Twilio Programmable SMS
 
