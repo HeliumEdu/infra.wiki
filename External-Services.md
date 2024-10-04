@@ -1,6 +1,4 @@
-## Getting Started with `devbox`
-
-To get the started with the simplest prod-like setup using the `devbox` locally, you'll need credentials for AWS SES (Simple Email Service), two provisioned AWS S3 buckets and a Twilio account with a SMS-capable number.
+A fully functional deployment needs credentials for AWS SES (Simple Email Service), two provisioned AWS S3 buckets, and a Twilio account with a SMS-capable number.
 
 ### Using SES
 
